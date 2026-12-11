@@ -1,6 +1,8 @@
 
 import chromadb
 
+from app.config import settings
+
 
 class VectorStore:
 
@@ -8,7 +10,7 @@ class VectorStore:
 
         # Create a persistent ChromaDB database
         self.client = chromadb.PersistentClient(
-            path="./chroma_db"
+            path=settings.CHROMA_DB_PATH
         )
 
         # Create or access our document collection

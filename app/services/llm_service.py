@@ -1,10 +1,12 @@
-
 from ollama import Client
+
+from app.config import settings
+
 
 class LLMService:
     def __init__(self):
-        self.client = Client(host="http://localhost:11434")
-        self.model = "llama3.2"
+        self.client = Client(host=settings.OLLAMA_BASE_URL)
+        self.model = settings.LLM_MODEL
 
     def generate_answer(self, question: str, context: str) -> str:
         response = self.client.chat(
